@@ -204,24 +204,52 @@ export default function GetQuotesPage() {
       setSubmitting(true);
       setSubmitError(null);
 
-      try {
-        const res = await fetch('/api/leads/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(result.data),
-        });
+      const MAX_RETRIES = 2;
+      const RETRY_DELAY_MS = 1500;
 
-        if (!res.ok) {
+      for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+        try {
+          const res = await fetch('/api/leads/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(result.data),
+          });
+
+          if (res.ok) {
+            router.push('/get-quotes/confirmation');
+            return;
+          }
+
           const body = await res.json().catch(() => null);
-          throw new Error(body?.error || 'Something went wrong. Please try again.');
-        }
 
-        router.push('/get-quotes/confirmation');
-      } catch (err) {
-        setSubmitError(err instanceof Error ? err.message : 'Submission failed.');
-      } finally {
-        setSubmitting(false);
+          // Don't retry client errors (400, 422) or rate limits (429)
+          if (res.status < 500) {
+            setSubmitError(body?.error || 'Something went wrong. Please try again.');
+            setSubmitting(false);
+            return;
+          }
+
+          // Server error – retry if attempts remain
+          if (attempt < MAX_RETRIES) {
+            await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+            continue;
+          }
+
+          throw new Error(body?.error || 'Something went wrong. Please try again.');
+        } catch (err) {
+          if (attempt < MAX_RETRIES && !(err instanceof TypeError && (err as TypeError).message.includes('aborted'))) {
+            await new Promise((r) => setTimeout(r, RETRY_DELAY_MS));
+            continue;
+          }
+          setSubmitError(
+            err instanceof Error ? err.message : 'Failed to submit your quote request. Please try again.',
+          );
+          setSubmitting(false);
+          return;
+        }
       }
+
+      setSubmitting(false);
     },
     [currentStep, formData, router, validateStep],
   );
