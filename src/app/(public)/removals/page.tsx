@@ -13,13 +13,13 @@ export const metadata: Metadata = {
   description:
     'Find and compare trusted removal companies in cities across the UK. Get free, no-obligation quotes for house removals, man and van, and packing services in your area.',
   alternates: {
-    canonical: 'https://movefox.co.uk/removals',
+    canonical: 'https://www.movefox.co.uk/removals',
   },
   openGraph: {
     title: 'Removals Across the UK — Compare Local Removal Companies',
     description:
       'Find and compare trusted removal companies in cities across the UK. Get free, no-obligation quotes.',
-    url: 'https://movefox.co.uk/removals',
+    url: 'https://www.movefox.co.uk/removals',
     siteName: 'MoveFox',
     locale: 'en_GB',
     type: 'website',
@@ -61,7 +61,7 @@ export default function RemovalsIndexPage() {
     provider: {
       '@type': 'Organization',
       name: 'MoveFox',
-      url: 'https://movefox.co.uk',
+      url: 'https://www.movefox.co.uk',
     },
   };
 

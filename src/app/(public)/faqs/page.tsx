@@ -10,6 +10,12 @@ export const metadata: Metadata = {
   title: 'FAQs',
   description:
     'Frequently asked questions about MoveFox. Learn about our free quote comparison service, data protection, and how we verify removal companies.',
+  openGraph: {
+    title: 'FAQs | MoveFox',
+    description:
+      'Frequently asked questions about MoveFox. Learn about our free quote comparison service and how we verify removal companies.',
+    url: 'https://www.movefox.co.uk/faqs',
+  },
 };
 
 const faqs = [

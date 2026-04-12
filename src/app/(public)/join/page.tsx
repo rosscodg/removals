@@ -5,9 +5,15 @@ import { WELCOME_CREDITS } from '@/lib/constants';
 import { RegistrationFormLoader } from './registration-form-loader';
 
 export const metadata: Metadata = {
-  title: 'Become a Partner | MoveFox',
+  title: 'Become a Partner',
   description:
     'Register your removal company with MoveFox and start receiving quality move requests in your area.',
+  openGraph: {
+    title: 'Become a Partner | MoveFox',
+    description:
+      'Register your removal company with MoveFox and start receiving quality move requests in your area.',
+    url: 'https://www.movefox.co.uk/join',
+  },
 };
 
 export default function JoinPage() {

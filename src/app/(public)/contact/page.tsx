@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: 'Contact Us',
   description:
     'Get in touch with the MoveFox team. We are here to help with any questions about our removal company comparison service.',
+  openGraph: {
+    title: 'Contact Us | MoveFox',
+    description:
+      'Get in touch with the MoveFox team. We are here to help with any questions about our removal company comparison service.',
+    url: 'https://www.movefox.co.uk/contact',
+  },
 };
 
 export default function ContactPage() {

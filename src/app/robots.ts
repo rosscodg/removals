@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ['/portal/', '/admin/', '/api/', '/login', '/auth/'],
       },
     ],
-    sitemap: 'https://movefox.co.uk/sitemap.xml',
+    sitemap: 'https://www.movefox.co.uk/sitemap.xml',
   };
 }

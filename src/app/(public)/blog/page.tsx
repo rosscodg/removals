@@ -8,14 +8,14 @@ import { formatDate } from '@/lib/dates';
 import type { CmsContent } from '@/types/database';
 
 export const metadata: Metadata = {
-  title: 'Blog | MoveFox',
+  title: 'Blog',
   description:
     'Moving tips, guides, and advice from the MoveFox team. Everything you need to know about planning your UK house move.',
   openGraph: {
     title: 'Blog | MoveFox',
     description:
       'Moving tips, guides, and advice from the MoveFox team.',
-    url: 'https://movefox.co.uk/blog',
+    url: 'https://www.movefox.co.uk/blog',
   },
 };
 

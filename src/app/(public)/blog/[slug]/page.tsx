@@ -34,12 +34,12 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return {
-    title: `${post.title} | MoveFox Blog`,
+    title: post.title,
     description: post.excerpt ?? post.meta_description ?? undefined,
     openGraph: {
       title: post.title,
       description: post.excerpt ?? post.meta_description ?? undefined,
-      url: `https://movefox.co.uk/blog/${post.slug}`,
+      url: `https://www.movefox.co.uk/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.created_at,
       modifiedTime: post.updated_at,
@@ -74,11 +74,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     publisher: {
       '@type': 'Organization',
       name: 'MoveFox',
-      url: 'https://movefox.co.uk',
+      url: 'https://www.movefox.co.uk',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://movefox.co.uk/blog/${post.slug}`,
+      '@id': `https://www.movefox.co.uk/blog/${post.slug}`,
     },
   };
 

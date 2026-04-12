@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const title = `Removals in ${city.name} — Compare Trusted Removal Companies`;
   const description = `Compare verified removal companies in ${city.name}, ${city.county}. Get up to 5 free, no-obligation quotes for house removals, man and van, and packing services in ${city.name}.`;
-  const url = `https://movefox.co.uk/removals/${city.slug}`;
+  const url = `https://www.movefox.co.uk/removals/${city.slug}`;
 
   return {
     title,
@@ -78,7 +78,7 @@ export default async function CityPage({ params }: PageProps) {
     provider: {
       '@type': 'Organization',
       name: 'MoveFox',
-      url: 'https://movefox.co.uk',
+      url: 'https://www.movefox.co.uk',
     },
     offers: {
       '@type': 'Offer',

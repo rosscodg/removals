@@ -11,6 +11,12 @@ export const metadata: Metadata = {
   title: 'Moving Checklist — Your Complete UK Moving Guide',
   description:
     'A step-by-step moving checklist to help you organise your UK house move. From 8 weeks before to moving day and beyond.',
+  openGraph: {
+    title: 'Moving Checklist — Your Complete UK Moving Guide | MoveFox',
+    description:
+      'A step-by-step moving checklist to help you organise your UK house move. From 8 weeks before to moving day and beyond.',
+    url: 'https://www.movefox.co.uk/moving-checklist',
+  },
 };
 
 const checklistSections = [

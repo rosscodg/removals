@@ -10,7 +10,7 @@ function getStripe() {
   });
 }
 
-const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://movefox.co.uk';
+const APP_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://www.movefox.co.uk';
 
 const checkoutRequestSchema = z.union([
   z.object({

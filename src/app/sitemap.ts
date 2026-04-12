@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { CITIES } from '@/data/cities';
 import { createClient } from '@/lib/supabase/server';
 
-const BASE_URL = 'https://movefox.co.uk';
+const BASE_URL = 'https://www.movefox.co.uk';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [

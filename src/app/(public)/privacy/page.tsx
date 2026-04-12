@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description:
     'MoveFox privacy policy. Learn how we collect, use, and protect your personal data in compliance with UK GDPR.',
+  openGraph: {
+    title: 'Privacy Policy | MoveFox',
+    description:
+      'Learn how MoveFox collects, uses, and protects your personal data in compliance with UK GDPR.',
+    url: 'https://www.movefox.co.uk/privacy',
+  },
 };
 
 export default function PrivacyPage() {

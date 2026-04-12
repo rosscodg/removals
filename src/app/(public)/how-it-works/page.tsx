@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   title: 'How It Works',
   description:
     'Learn how MoveFox helps you find and compare trusted UK removal companies. Simple, free, and no obligation.',
+  openGraph: {
+    title: 'How It Works | MoveFox',
+    description:
+      'Learn how MoveFox helps you find and compare trusted UK removal companies. Simple, free, and no obligation.',
+    url: 'https://www.movefox.co.uk/how-it-works',
+  },
 };
 
 const stepsForHomemovers = [

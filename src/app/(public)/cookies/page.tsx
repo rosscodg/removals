@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: 'Cookie Policy',
   description:
     'MoveFox cookie policy. Learn how we use cookies and similar technologies on our website.',
+  openGraph: {
+    title: 'Cookie Policy | MoveFox',
+    description:
+      'Learn how MoveFox uses cookies and similar technologies on our website.',
+    url: 'https://www.movefox.co.uk/cookies',
+  },
 };
 
 export default function CookiesPage() {

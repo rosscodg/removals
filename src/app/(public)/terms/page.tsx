@@ -6,6 +6,12 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description:
     'MoveFox terms of service. Read our terms and conditions for using the MoveFox platform.',
+  openGraph: {
+    title: 'Terms of Service | MoveFox',
+    description:
+      'Read the terms and conditions for using the MoveFox platform.',
+    url: 'https://www.movefox.co.uk/terms',
+  },
 };
 
 export default function TermsPage() {

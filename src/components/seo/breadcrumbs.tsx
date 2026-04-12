@@ -19,7 +19,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
       '@type': 'ListItem',
       position: i + 1,
       name: item.label,
-      ...(item.href ? { item: `https://movefox.co.uk${item.href}` } : {}),
+      ...(item.href ? { item: `https://www.movefox.co.uk${item.href}` } : {}),
     })),
   };
 

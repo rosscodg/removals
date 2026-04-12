@@ -28,6 +28,12 @@ export const metadata: Metadata = {
   title: 'Compare UK Removal Companies — Get Free Quotes',
   description:
     'Compare trusted UK removal companies and get up to 5 free, no-obligation quotes for your home move. Verified movers, transparent pricing, UK-wide coverage.',
+  openGraph: {
+    title: 'Compare UK Removal Companies — Get Free Quotes | MoveFox',
+    description:
+      'Compare trusted UK removal companies and get up to 5 free, no-obligation quotes for your home move.',
+    url: 'https://www.movefox.co.uk',
+  },
 };
 
 const stats = [

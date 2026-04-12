@@ -40,8 +40,8 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: 'MoveFox',
-  url: 'https://movefox.co.uk',
-  logo: 'https://movefox.co.uk/logo-dark.svg',
+  url: 'https://www.movefox.co.uk',
+  logo: 'https://www.movefox.co.uk/logo-dark.svg',
   description:
     'Compare trusted UK removal companies and get up to 5 free, no-obligation quotes for your home move.',
   areaServed: {
@@ -54,7 +54,7 @@ const organizationSchema = {
   contactPoint: {
     '@type': 'ContactPoint',
     contactType: 'customer service',
-    url: 'https://movefox.co.uk/contact',
+    url: 'https://www.movefox.co.uk/contact',
     availableLanguage: 'English',
   },
 };
