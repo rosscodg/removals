@@ -62,5 +62,34 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
+  // Protect customer routes
+  if (path.startsWith('/my-moves') && !user) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/login';
+    url.searchParams.set('redirect', path);
+    return NextResponse.redirect(url);
+  }
+
+  // Role enforcement: prevent cross-portal access
+  if (user && (path.startsWith('/portal') || path.startsWith('/my-moves'))) {
+    const { data: profile } = await supabase
+      .from('profiles')
+      .select('role')
+      .eq('user_id', user.id)
+      .single();
+
+    if (profile?.role === 'customer' && path.startsWith('/portal')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/my-moves';
+      return NextResponse.redirect(url);
+    }
+
+    if (profile?.role === 'company_user' && path.startsWith('/my-moves')) {
+      const url = request.nextUrl.clone();
+      url.pathname = '/portal';
+      return NextResponse.redirect(url);
+    }
+  }
+
   return supabaseResponse;
 }

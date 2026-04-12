@@ -216,7 +216,13 @@ export default function GetQuotesPage() {
           });
 
           if (res.ok) {
-            router.push('/get-quotes/confirmation');
+            const resBody = await res.json().catch(() => null);
+            const lid = resBody?.leadId;
+            router.push(
+              lid
+                ? `/get-quotes/confirmation?lead=${lid}&email=${encodeURIComponent(formData.email)}`
+                : '/get-quotes/confirmation'
+            );
             return;
           }
 

@@ -25,6 +25,8 @@ export function isResendConfigured(): boolean {
 // ─── Lead confirmation email (sent to the mover) ─────────────────────────────
 
 export async function sendLeadConfirmation(to: string, leadId: string) {
+  const trackUrl = `${getAppUrl()}/get-quotes/confirmation?lead=${leadId}&email=${encodeURIComponent(to)}`;
+
   const html = `
     <!DOCTYPE html>
     <html>
@@ -48,7 +50,15 @@ export async function sendLeadConfirmation(to: string, leadId: string) {
           <div style="background:#f3f4f6;border-radius:6px;padding:16px;margin:24px 0;">
             <p style="margin:0;font-size:13px;color:#6b7280;">Reference: <strong style="color:#111827;">${leadId}</strong></p>
           </div>
-          <p style="margin:0;font-size:14px;line-height:1.6;color:#4b5563;">
+          <div style="text-align:center;margin:24px 0;">
+            <a href="${trackUrl}" style="display:inline-block;background:#7c3aed;color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;padding:12px 28px;border-radius:6px;">
+              Track Your Quotes Online
+            </a>
+          </div>
+          <p style="margin:0 0 8px;font-size:12px;color:#9ca3af;text-align:center;">
+            Create a free account to track your quotes and see which companies are reviewing your move.
+          </p>
+          <p style="margin:16px 0 0;font-size:14px;line-height:1.6;color:#4b5563;">
             If you have any questions, please don't hesitate to <a href="${getAppUrl()}/contact" style="color:#1e3a5f;">contact us</a>.
           </p>
         </div>

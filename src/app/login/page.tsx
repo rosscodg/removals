@@ -194,7 +194,7 @@ function LoginForm() {
               Welcome back
             </h1>
             <p className="text-sm text-text-secondary">
-              Sign in to your partner portal
+              Sign in to your account
             </p>
           </div>
 

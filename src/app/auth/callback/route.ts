@@ -62,6 +62,7 @@ export async function GET(request: NextRequest) {
         .single();
 
       if (profile?.role === 'admin') return '/admin';
+      if (profile?.role === 'customer') return '/my-moves';
     }
 
     return '/portal';

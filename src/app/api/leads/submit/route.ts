@@ -149,6 +149,12 @@ export async function POST(request: NextRequest) {
       if (assignError) {
         console.error('[leads/submit] Failed to create assignments:', assignError);
       }
+
+      // Update customer_status since we now have assignments
+      await supabase
+        .from('leads')
+        .update({ customer_status: 'companies_reviewing' })
+        .eq('id', lead.id);
     }
 
     // 5. Send confirmation email to the mover (non-blocking)

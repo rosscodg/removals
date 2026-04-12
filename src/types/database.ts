@@ -1,4 +1,4 @@
-export type UserRole = 'visitor' | 'company_user' | 'admin';
+export type UserRole = 'visitor' | 'company_user' | 'admin' | 'customer';
 
 export type CompanyStatus = 'pending' | 'approved' | 'rejected' | 'suspended';
 
@@ -62,6 +62,8 @@ export interface Lead {
   dismantling_required: boolean;
   fragile_items: boolean;
   additional_notes: string | null;
+  user_id: string | null;
+  customer_status: 'submitted' | 'matching' | 'companies_reviewing' | 'quotes_available' | 'completed' | 'expired';
   created_at: string;
 }
 
@@ -157,6 +159,20 @@ export interface CmsContent {
   faqs: { question: string; answer: string }[] | null;
   created_at: string;
   updated_at: string;
+}
+
+export type CustomerStatus = 'submitted' | 'matching' | 'companies_reviewing' | 'quotes_available' | 'completed' | 'expired';
+
+export interface CustomerLeadSummary {
+  id: string;
+  from_postcode: string;
+  to_postcode: string;
+  move_date: string | null;
+  property_size: string;
+  customer_status: CustomerStatus;
+  created_at: string;
+  total_companies_matched: number;
+  companies_interested: number;
 }
 
 // Composite types for queries

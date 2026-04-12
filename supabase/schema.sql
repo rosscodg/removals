@@ -501,3 +501,73 @@ alter table public.cms_content add column if not exists featured_image_url text;
 alter table public.cms_content add column if not exists read_time_minutes integer;
 alter table public.cms_content add column if not exists excerpt text;
 alter table public.cms_content add column if not exists faqs jsonb;
+
+-- ============================================================
+-- Migration: Customer accounts
+-- ============================================================
+
+-- Allow 'customer' role in profiles
+alter table public.profiles
+  drop constraint if exists profiles_role_check;
+alter table public.profiles
+  add constraint profiles_role_check check (role in ('company_user', 'admin', 'customer'));
+
+-- Add user_id to leads (link leads to customer accounts)
+alter table public.leads add column if not exists user_id uuid references auth.users(id) on delete set null;
+create index if not exists idx_leads_user_id on public.leads(user_id);
+
+-- Add customer_status to leads
+alter table public.leads add column if not exists customer_status text not null default 'submitted'
+  check (customer_status in ('submitted', 'matching', 'companies_reviewing', 'quotes_available', 'completed', 'expired'));
+
+-- Helper: check if current user is a customer
+create or replace function public.is_customer()
+returns boolean
+language sql
+security definer
+stable
+as $$
+  select exists (
+    select 1 from public.profiles
+    where user_id = auth.uid() and role = 'customer'
+  );
+$$;
+
+-- RLS: Customers can view their own leads
+create policy "Customers can view own leads"
+  on public.leads for select
+  using (user_id = auth.uid());
+
+-- RLS: Customers can view their own contact details
+create policy "Customers can view own contact details"
+  on public.lead_contact_details for select
+  using (
+    exists (
+      select 1 from public.leads l
+      where l.id = lead_id and l.user_id = auth.uid()
+    )
+  );
+
+-- Trigger: auto-update customer_status when lead_assignments change
+create or replace function public.update_customer_status()
+returns trigger
+language plpgsql
+security definer
+as $$
+begin
+  update public.leads set customer_status = (
+    case
+      when exists (select 1 from lead_assignments where lead_id = NEW.lead_id and status in ('revealed','contacted','quoted'))
+        then 'quotes_available'
+      when exists (select 1 from lead_assignments where lead_id = NEW.lead_id and status = 'assigned')
+        then 'companies_reviewing'
+      else 'completed'
+    end
+  ) where id = NEW.lead_id;
+  return NEW;
+end;
+$$;
+
+create trigger trg_update_customer_status
+  after insert or update on public.lead_assignments
+  for each row execute function public.update_customer_status();

@@ -121,6 +121,8 @@ export async function POST(request: NextRequest) {
 
       if (profile?.role === 'admin') {
         redirectTo = '/admin';
+      } else if (profile?.role === 'customer') {
+        redirectTo = '/my-moves';
       }
     }
 
